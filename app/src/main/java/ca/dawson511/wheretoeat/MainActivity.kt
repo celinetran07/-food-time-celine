@@ -1,6 +1,8 @@
 package ca.dawson511.wheretoeat
 
 
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import ca.dawson511.wheretoeat.databinding.ActivityMainBinding
@@ -17,11 +19,19 @@ class MainActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         createFoodArray()
-        getRandomFood()
+        setRandomFood()
 
-        //add listener for re-roll button which calls function
+        // click listener for re-roll button
         val rerollBtn = binding.tryAgain
-        rerollBtn.setOnClickListener { getRandomFood() }
+        rerollBtn.setOnClickListener { setRandomFood() }
+
+        //click listener for more info. button
+        val moreInfoBtn = binding.searchButton
+        moreInfoBtn.setOnClickListener{ searchFood() }
+
+        //implement intent that calls foodlist class
+        val changeListBtn = binding.editListButton
+        changeListBtn.setOnClickListener{}
     }
 
     private fun createFoodArray(){
@@ -38,15 +48,24 @@ class MainActivity : AppCompatActivity() {
         foodArr.add(f5)
     }
 
-    private fun getRandomFood() {
+    private fun setRandomFood() {
         shuffleFood()
-        val foodText = binding.foodText
-        val foodImage = binding.foodImage
-        foodImage.setImageResource(foodArr[0].foodImage)
-        foodText.text = foodArr[0].foodText
+        binding.foodImage.setImageResource(foodArr[0].foodImage)
+        binding.foodText.text = foodArr[0].foodText
     }
 
     private fun shuffleFood() {
         foodArr.shuffle()
+    }
+
+    private fun searchFood(){
+        //get string from the text
+        val currentFood = binding.foodText.text.toString()
+        //with that value search
+        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://www.google.com/search?q=$currentFood") )
+        startActivity(intent)
+
+
+
     }
 }
