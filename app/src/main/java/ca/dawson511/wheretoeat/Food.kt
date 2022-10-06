@@ -1,5 +1,5 @@
 package ca.dawson511.wheretoeat
 
-import android.media.Image
+import java.io.Serializable
 
-data class Food (val foodText: String, val foodImage: Int)
+data class Food (val foodText: String, val foodImage: Int): Serializable
