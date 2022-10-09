@@ -1,5 +1,7 @@
 package ca.dawson511.wheretoeat
 
+import android.app.Activity
+import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import ca.dawson511.wheretoeat.databinding.ActivityFoodListBinding
@@ -20,7 +22,7 @@ class FoodList : AppCompatActivity() {
 
 
         val list = intent?.extras?.getSerializable("foodArray") as ArrayList<Food>
-
+        println("foodlist beginning"+list.map { it.foodText}.toString())
         binding.foodList.text = list.map { it.foodText}.toString()
 
         //Adds the food specified in the text box to the list, then update textview
@@ -53,6 +55,14 @@ class FoodList : AppCompatActivity() {
                 list.remove(item)
             }
             binding.foodList.text = list.map { it.foodText}.toString()
+        }
+
+        //save button
+        binding.saveButton.setOnClickListener{
+            val intent = Intent()
+            intent.putExtra("NewFoodArray", list)
+            setResult(Activity.RESULT_OK,intent)
+            finish()
         }
 
 

@@ -16,7 +16,15 @@ import ca.dawson511.wheretoeat.databinding.ActivityMainBinding
 class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
-    private val foodArr = arrayListOf<Food>()
+    private var foodArr = arrayListOf<Food>()
+    private val getResult =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result: ActivityResult ->
+            if (result != null && result.resultCode == Activity.RESULT_OK) {
+                val something = result.data?.getSerializableExtra("NewFoodArray") as ArrayList<Food>
+
+                println("outside, in the main "+something.toString())
+            }
+        }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -32,14 +40,14 @@ class MainActivity : AppCompatActivity() {
 
         //click listener for more info. button
         val moreInfoBtn = binding.searchButton
-        moreInfoBtn.setOnClickListener{ searchFood() }
+        moreInfoBtn.setOnClickListener { searchFood() }
 
         //implement intent that calls FoodList class
         val changeListBtn = binding.editListButton
-        changeListBtn.setOnClickListener{ launchFoodList() }
+        changeListBtn.setOnClickListener { launchFoodList() }
     }
 
-    private fun createFoodArray(){
+    private fun createFoodArray() {
         val foodArrString: Array<String> = resources.getStringArray(R.array.foods)
         val sushi = Food(foodArrString[0], R.drawable.sushi)
         val pizza = Food(foodArrString[1], R.drawable.pizza)
@@ -70,9 +78,9 @@ class MainActivity : AppCompatActivity() {
         startActivity(intent)
     }
 
-    private fun launchFoodList(){
+    private fun launchFoodList() {
         val intent = Intent(this, FoodList::class.java)
         intent.putExtra("foodArray", foodArr)
-        startActivity(intent)
+        getResult.launch(intent)
     }
 }
