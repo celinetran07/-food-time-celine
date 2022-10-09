@@ -7,8 +7,10 @@
     <string-array name="foods">
         <item>Sushi</item>
         <item>Pizza</item>
-        <item>Burgers</item>
+        <item>Burger</item>
         <item>Salad</item>
         <item>Poutine</item>
+        <item>Noodles</item>
+        <item>Pancakes</item>
     </string-array>
 </resources>

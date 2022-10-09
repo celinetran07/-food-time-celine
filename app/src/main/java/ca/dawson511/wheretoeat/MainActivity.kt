@@ -5,9 +5,7 @@ import android.app.Activity
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
-import java.io.Serializable
 import androidx.activity.result.ActivityResult
-import androidx.activity.result.contract.ActivityResultContract
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import ca.dawson511.wheretoeat.databinding.ActivityMainBinding
@@ -20,9 +18,9 @@ class MainActivity : AppCompatActivity() {
     private val getResult =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result: ActivityResult ->
             if (result != null && result.resultCode == Activity.RESULT_OK) {
-                val something = result.data?.getSerializableExtra("NewFoodArray") as ArrayList<Food>
+                foodArr = result.data?.getSerializableExtra("NewFoodArray") as ArrayList<Food>
 
-                println("outside, in the main "+something.toString())
+                println("outside, in the main "+foodArr.toString())
             }
         }
 
@@ -54,11 +52,15 @@ class MainActivity : AppCompatActivity() {
         val burgers = Food(foodArrString[2], R.drawable.burgers)
         val salad = Food(foodArrString[3], R.drawable.salad)
         val poutine = Food(foodArrString[4], R.drawable.poutine)
+        val noodles = Food(foodArrString[5], R.drawable.noodles)
+        val pancakes = Food(foodArrString[6], R.drawable.pancakes)
         foodArr.add(sushi)
         foodArr.add(pizza)
         foodArr.add(burgers)
         foodArr.add(salad)
         foodArr.add(poutine)
+        foodArr.add(noodles)
+        foodArr.add(pancakes)
     }
 
     private fun setRandomFood() {
