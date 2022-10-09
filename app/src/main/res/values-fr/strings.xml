@@ -1,7 +1,7 @@
 <resources>
     <string name="app_name">OùManger</string>
-    <string name="save">Sauvegarder modifications</string>
-    <string name="enter_a_food">Saisir un aliment</string>
+    <string name="save">Sauvegarder Modifications</string>
+    <string name="enter_a_food">Saisir un Aliment</string>
     <string name="add">Ajouter</string>
     <string name="remove">Effacer</string>
     <string-array name="foods">
@@ -13,9 +13,10 @@
         <item>Noodles</item>
         <item>Pancakes</item>
     </string-array>
-    <string name="ChangeList">Modifier la liste</string>
-    <string name="MoreInfo">Plus d\'info</string>
+    <string name="ChangeList">Modifier la Liste</string>
+    <string name="MoreInfo">Plus d\'Info</string>
     <string name="reroll">Relancer</string>
     <string name="food">Aliments</string>
     <string name="recommend">Tu devrais manger:</string>
+    <string name="foodList">Liste de nourriture</string>
 </resources>

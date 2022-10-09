@@ -1,7 +1,7 @@
 <resources>
     <string name="app_name">DóndeComer</string>
-    <string name="save">Guardar cambios</string>
-    <string name="enter_a_food">Introducir una comida</string>
+    <string name="save">Guardar Cambios</string>
+    <string name="enter_a_food">Introducir una Comida</string>
     <string name="add">Agregar</string>
     <string name="remove">Eliminar</string>
     <string-array name="foods">
@@ -15,7 +15,8 @@
     </string-array>
     <string name="recommend">Deberías comer:</string>
     <string name="food">Alimento</string>
-    <string name="reroll">Volver a rodar</string>
-    <string name="MoreInfo">Más información</string>
-    <string name="ChangeList">Lista de cambios</string>
+    <string name="reroll">Volver a Rodar</string>
+    <string name="MoreInfo">Más Información</string>
+    <string name="ChangeList">Lista de Cambios</string>
+    <string name="foodList">Lista de Alimentos</string>
 </resources>

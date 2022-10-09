@@ -10,6 +10,7 @@
     <string name="reroll">Reroll</string>
     <string name="MoreInfo">More Info</string>
     <string name="ChangeList">Change List</string>
+    <string name="foodList">Food List</string>
 
     <string-array name="foods">
         <item>Sushi</item>
