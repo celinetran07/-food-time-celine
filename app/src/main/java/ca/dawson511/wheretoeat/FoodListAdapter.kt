@@ -1,0 +1,41 @@
+package ca.dawson511.wheretoeat
+
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.Button
+import androidx.recyclerview.widget.RecyclerView
+import kotlin.collections.ArrayList
+
+class FoodListAdapter(private val foodList: ArrayList<Food>):RecyclerView.Adapter<FoodListAdapter.MyViewHolder>() {
+
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): MyViewHolder {
+        val view = LayoutInflater
+            .from(parent.context)
+            .inflate(R.layout.card_layout, parent, false)
+        return MyViewHolder(view)
+    }
+
+    override fun onBindViewHolder(holder: MyViewHolder, position: Int) {
+        holder.foodTitle.text = foodList[position].foodText
+
+//        holder.foodTitle.setOnClickListener{
+//
+//        }
+
+
+    }
+
+    override fun getItemCount(): Int {
+        return foodList.size
+    }
+
+    inner class MyViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+        var foodTitle: Button
+
+        init {
+            foodTitle = itemView.findViewById(R.id.food_btn)
+        }
+    }
+}
