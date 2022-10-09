@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">DóndeComer</string>
+    <string name="save">Guardar cambios</string>
+    <string name="enter_a_food">Introducir una comida</string>
+    <string name="add">Agregar</string>
+    <string name="remove">Eliminar</string>
+    <string-array name="foods">
+        <item>Sushi</item>
+        <item>Pizza</item>
+        <item>Burger</item>
+        <item>Salad</item>
+        <item>Poutine</item>
+        <item>Noodles</item>
+        <item>Pancakes</item>
+    </string-array>
+</resources>
