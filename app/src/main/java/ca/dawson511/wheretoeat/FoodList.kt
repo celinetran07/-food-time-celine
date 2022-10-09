@@ -3,12 +3,13 @@ package ca.dawson511.wheretoeat
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import ca.dawson511.wheretoeat.databinding.ActivityFoodListBinding
+import java.util.*
+import kotlin.collections.ArrayList
 
 
 class FoodList : AppCompatActivity() {
 
     private lateinit var binding: ActivityFoodListBinding
-    private lateinit var list: MutableList<String>
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -16,19 +17,42 @@ class FoodList : AppCompatActivity() {
 
         binding = ActivityFoodListBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        list = (this.resources.getStringArray(R.array.foods).toMutableList())
-        binding.foodList.text = list.toString()
+
+
+        val list = intent?.extras?.getSerializable("foodArray") as ArrayList<Food>
+
+        binding.foodList.text = list.map { it.foodText}.toString()
 
         //Adds the food specified in the text box to the list, then update textview
         binding.addButton.setOnClickListener {
-            list.add(binding.newFoodText.text.toString())
-            binding.foodList.text = list.toString()
+            //gets user input and capitalizes it
+            val userInput = binding.newFoodText.text.toString()
+                .replaceFirstChar { if (it.isLowerCase()) it.titlecase(Locale.getDefault()) else it.toString() }
+
+            var newFood = Food(userInput, R.drawable.default_food)
+           
+            //if the user input is not one of the initial foods, the image is the default, otherwise, assign the right image
+            when (userInput){
+                "Burgers" -> newFood = Food(userInput, R.drawable.burgers)
+                "Pizza" -> newFood = Food(userInput, R.drawable.pizza)
+                "Poutine" -> newFood = Food(userInput, R.drawable.poutine)
+                "Salad" -> newFood = Food(userInput, R.drawable.salad)
+                "Sushi" -> newFood = Food(userInput, R.drawable.sushi)
+            }
+            list.add(newFood)
+            binding.foodList.text = list.map { it.foodText}.toString()
         }
 
         //Removes the food specified in the text box from the list (if possible), the update textview
         binding.removeButton.setOnClickListener {
-            list.remove(binding.newFoodText.text.toString())
-            binding.foodList.text = list.toString()
+            val userInput = binding.newFoodText.text.toString()
+                .replaceFirstChar { if (it.isLowerCase()) it.titlecase(Locale.getDefault()) else it.toString() }
+            //check if item is in the list, if yes remove, else do nothing.
+            if(list.map { it.foodText}.contains(userInput)){
+                var item = list.filter{it.foodText == userInput}[0]
+                list.remove(item)
+            }
+            binding.foodList.text = list.map { it.foodText}.toString()
         }
 
 
