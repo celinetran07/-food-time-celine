@@ -13,4 +13,9 @@
         <item>Noodles</item>
         <item>Pancakes</item>
     </string-array>
+    <string name="recommend">Deberías comer:</string>
+    <string name="food">Alimento</string>
+    <string name="reroll">Volver a rodar</string>
+    <string name="MoreInfo">Más información</string>
+    <string name="ChangeList">Lista de cambios</string>
 </resources>
