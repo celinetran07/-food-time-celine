@@ -19,4 +19,5 @@
     <string name="MoreInfo">Más Información</string>
     <string name="ChangeList">Lista de Cambios</string>
     <string name="foodList">Lista de Alimentos</string>
+    <string name="remove_limit_msg">Permiso denegado. No puede eliminar la última entrada de esta lista.</string>
 </resources>

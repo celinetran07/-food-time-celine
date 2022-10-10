@@ -11,6 +11,7 @@
     <string name="MoreInfo">More Info</string>
     <string name="ChangeList">Change List</string>
     <string name="foodList">Food List</string>
+    <string name="remove_limit_msg">Permission denied. You cannot remove the last entry of this list.</string>
 
     <string-array name="foods">
         <item>Sushi</item>

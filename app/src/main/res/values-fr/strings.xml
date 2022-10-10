@@ -19,4 +19,5 @@
     <string name="food">Aliments</string>
     <string name="recommend">Tu devrais manger:</string>
     <string name="foodList">Liste de nourriture</string>
+    <string name="remove_limit_msg">Permission refusée. Vous ne pouvez pas supprimer la dernière entrée de cette liste.</string>
 </resources>
