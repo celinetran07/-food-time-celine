@@ -24,9 +24,9 @@ class FoodList : AppCompatActivity() {
 
         val list = intent?.extras?.getSerializable("foodArray") as ArrayList<Food>
 
-        recyclerView = findViewById<RecyclerView>(R.id.recycler_view)
+        recyclerView = findViewById(R.id.recycler_view)
         recyclerView.layoutManager = LinearLayoutManager(this)
-        var adapter = FoodListAdapter(list)
+        val adapter = FoodListAdapter(list)
         recyclerView.adapter = adapter
 
         //Adds the food specified in the text box to the list, then update textview
@@ -50,23 +50,11 @@ class FoodList : AppCompatActivity() {
             adapter.notifyItemInserted(list.size-1)
         }
 
-        //Removes the food specified in the text box from the list (if possible), the update textview
-//        binding.removeButton.setOnClickListener {
-//            val userInput = binding.newFoodText.text.toString()
-//                .replaceFirstChar { if (it.isLowerCase()) it.titlecase(Locale.getDefault()) else it.toString() }
-//            //check if item is in the list, if yes remove, else do nothing.
-//            if(list.map {it.foodText}.contains(userInput)){
-//                var item = list.filter{it.foodText == userInput}[0]
-//                list.remove(item)
-//            }
-//        }
-
         //save button
         binding.saveButton.setOnClickListener{
             val intent = Intent()
             intent.putExtra("NewFoodArray", list)
             setResult(Activity.RESULT_OK,intent)
-            println("inside food list: "+list.toString())
             finish()
         }
     }

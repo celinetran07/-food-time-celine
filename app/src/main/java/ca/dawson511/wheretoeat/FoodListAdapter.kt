@@ -24,13 +24,13 @@ class FoodListAdapter(private val foodList: ArrayList<Food>):RecyclerView.Adapte
         holder.foodTitle.setOnClickListener {
             if (foodList.size != 1) {
                 //get the text from the button
-                var itemToRemove = holder.foodTitle.text.toString()
-                var item = foodList.filter { it.foodText == itemToRemove }[0]
+                val itemToRemove = holder.foodTitle.text.toString()
+                val item = foodList.filter { it.foodText == itemToRemove }[0]
                 foodList.remove(item)
                 //notify removal
-                notifyItemRemoved(position);
+                notifyItemRemoved(position)
                 notifyItemRangeChanged(position, foodList.size)
-                println("inside adapter: " + foodList.toString())
+                println("inside adapter: $foodList")
             }
             else{
                 Toast.makeText(holder.itemView.context,holder.itemView.resources.getString(R.string.remove_limit_msg), Toast.LENGTH_LONG).show()

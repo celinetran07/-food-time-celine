@@ -20,7 +20,7 @@ class MainActivity : AppCompatActivity() {
             if (result != null && result.resultCode == Activity.RESULT_OK) {
                 foodArr = result.data?.getSerializableExtra("NewFoodArray") as ArrayList<Food>
 
-                println("outside, in the main "+foodArr.toString())
+                println("outside, in the main $foodArr")
             }
         }
 
