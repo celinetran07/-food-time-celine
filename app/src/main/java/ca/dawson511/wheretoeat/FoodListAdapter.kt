@@ -8,7 +8,8 @@ import android.widget.Toast
 import androidx.recyclerview.widget.RecyclerView
 import kotlin.collections.ArrayList
 
-class FoodListAdapter(private val foodList: ArrayList<Food>):RecyclerView.Adapter<FoodListAdapter.MyViewHolder>() {
+class FoodListAdapter(private val foodList: ArrayList<Food>) :
+    RecyclerView.Adapter<FoodListAdapter.MyViewHolder>() {
 
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): MyViewHolder {
@@ -30,10 +31,12 @@ class FoodListAdapter(private val foodList: ArrayList<Food>):RecyclerView.Adapte
                 //notify removal
                 notifyItemRemoved(position)
                 notifyItemRangeChanged(position, foodList.size)
-                println("inside adapter: $foodList")
-            }
-            else{
-                Toast.makeText(holder.itemView.context,holder.itemView.resources.getString(R.string.remove_limit_msg), Toast.LENGTH_LONG).show()
+            } else {
+                Toast.makeText(
+                    holder.itemView.context,
+                    holder.itemView.resources.getString(R.string.remove_limit_msg),
+                    Toast.LENGTH_LONG
+                ).show()
             }
         }
     }
