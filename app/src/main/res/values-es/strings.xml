@@ -7,11 +7,11 @@
     <string-array name="foods">
         <item>Sushi</item>
         <item>Pizza</item>
-        <item>Burger</item>
-        <item>Salad</item>
+        <item>Hamburguesa</item>
+        <item>ensalada</item>
         <item>Poutine</item>
-        <item>Noodles</item>
-        <item>Pancakes</item>
+        <item>Fideos</item>
+        <item>Panqueques</item>
     </string-array>
     <string name="recommend">Deberías comer:</string>
     <string name="food">Alimento</string>

@@ -8,10 +8,10 @@
         <item>Sushi</item>
         <item>Pizza</item>
         <item>Burger</item>
-        <item>Salad</item>
+        <item>Salade</item>
         <item>Poutine</item>
-        <item>Noodles</item>
-        <item>Pancakes</item>
+        <item>Nouilles</item>
+        <item>Crêpes</item>
     </string-array>
     <string name="ChangeList">Modifier la Liste</string>
     <string name="MoreInfo">Plus d\'Info</string>
