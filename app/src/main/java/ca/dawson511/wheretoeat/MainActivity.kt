@@ -15,6 +15,7 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
     private var foodArr = arrayListOf<Food>()
+
     //gets data back from the foodListAdapter
     private val getResult =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result: ActivityResult ->
@@ -86,7 +87,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     // Searches for restaurants nearby with associated food that was clicked on
-    private fun searchFoodLocation(){
+    private fun searchFoodLocation() {
         val food = binding.foodText.text
         val intentUri = Uri.parse("geo:0,0?q=${food}")
         val intent = Intent(Intent.ACTION_VIEW, intentUri)

@@ -38,7 +38,7 @@ class FoodList : AppCompatActivity() {
 
             //if the user input is not one of the initial foods, the image is the default, otherwise, assign the right image
             var newFood = Food(userInput, R.drawable.default_food)
-            when (userInput){
+            when (userInput) {
                 "Burgers" -> newFood = Food(userInput, R.drawable.burgers)
                 "Pizza" -> newFood = Food(userInput, R.drawable.pizza)
                 "Poutine" -> newFood = Food(userInput, R.drawable.poutine)
@@ -48,14 +48,14 @@ class FoodList : AppCompatActivity() {
             //add the new food to the list and notify the adapter
             list.add(newFood)
             binding.newFoodText.text = null
-            adapter.notifyItemInserted(list.size-1)
+            adapter.notifyItemInserted(list.size - 1)
         }
 
         //save button, sends back the new array of food
-        binding.saveButton.setOnClickListener{
+        binding.saveButton.setOnClickListener {
             val intent = Intent()
             intent.putExtra("NewFoodArray", list)
-            setResult(Activity.RESULT_OK,intent)
+            setResult(Activity.RESULT_OK, intent)
             finish()
         }
     }
