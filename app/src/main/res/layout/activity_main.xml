@@ -8,10 +8,8 @@
 
     <TextView
         android:id="@+id/eat_text"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="You should eat:"
-        android:textSize="32sp"
+        style="@style/main_text"
+        android:text="@string/recommend"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
@@ -27,13 +25,12 @@
 
     <TextView
         android:id="@+id/food_text"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Food"
-        android:textSize="40sp"
+        style="@style/main_text"
+        android:text="@string/food"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/food_image" />
+
     <LinearLayout
         android:id="@+id/main_buttons"
         android:layout_width="match_parent"
@@ -46,22 +43,16 @@
 
         <Button
             android:id="@+id/try_again"
-            android:layout_width="100dp"
-            android:layout_marginHorizontal="10dp"
-            android:layout_height="match_parent"
-            android:text="Reroll"/>
+            style="@style/main_btn"
+            android:text="@string/reroll"/>
         <Button
             android:id="@+id/search_button"
-            android:layout_width="100dp"
-            android:layout_marginHorizontal="10dp"
-            android:layout_height="match_parent"
-            android:text="More info"/>
+            style="@style/main_btn"
+            android:text="@string/MoreInfo"/>
         <Button
             android:id="@+id/edit_list_button"
-            android:layout_width="100dp"
-            android:layout_marginHorizontal="10dp"
-            android:layout_height="match_parent"
-            android:text="Change List"/>
+            style="@style/main_btn"
+            android:text="@string/ChangeList"/>
     </LinearLayout>
 
 
