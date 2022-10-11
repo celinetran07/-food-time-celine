@@ -11,7 +11,7 @@ import kotlin.collections.ArrayList
 class FoodListAdapter(private val foodList: ArrayList<Food>) :
     RecyclerView.Adapter<FoodListAdapter.MyViewHolder>() {
 
-
+    //Creates new views with R.layout.car_layout as template
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): MyViewHolder {
         val view = LayoutInflater
             .from(parent.context)
@@ -19,6 +19,7 @@ class FoodListAdapter(private val foodList: ArrayList<Food>) :
         return MyViewHolder(view)
     }
 
+    //fills the new view with food names and implements click listener
     override fun onBindViewHolder(holder: MyViewHolder, position: Int) {
         holder.foodTitle.text = foodList[position].foodText
         //listener for the food button click
@@ -45,6 +46,7 @@ class FoodListAdapter(private val foodList: ArrayList<Food>) :
         return foodList.size
     }
 
+    //provides references for elements in the card_layout xml
     inner class MyViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         var foodTitle: Button
 
