@@ -21,7 +21,7 @@ class FoodListAdapter(private val foodList: ArrayList<Food>) :
 
     override fun onBindViewHolder(holder: MyViewHolder, position: Int) {
         holder.foodTitle.text = foodList[position].foodText
-
+        //listener for the food button click
         holder.foodTitle.setOnClickListener {
             if (foodList.size != 1) {
                 //get the text from the button
