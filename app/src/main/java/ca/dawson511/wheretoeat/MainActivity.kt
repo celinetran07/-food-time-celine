@@ -15,12 +15,11 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
     private var foodArr = arrayListOf<Food>()
+    //gets data back from the foodListAdapter
     private val getResult =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result: ActivityResult ->
             if (result != null && result.resultCode == Activity.RESULT_OK) {
                 foodArr = result.data?.getSerializableExtra("NewFoodArray") as ArrayList<Food>
-
-                println("outside, in the main $foodArr")
             }
         }
 
@@ -33,18 +32,19 @@ class MainActivity : AppCompatActivity() {
         setRandomFood()
 
         // click listener for re-roll button
-        val rerollBtn = binding.tryAgain
-        rerollBtn.setOnClickListener { setRandomFood() }
+        binding.tryAgain.setOnClickListener { setRandomFood() }
 
         //click listener for more info. button
-        val moreInfoBtn = binding.searchButton
-        moreInfoBtn.setOnClickListener { searchFood() }
+        binding.searchButton.setOnClickListener { searchFood() }
 
         //implement intent that calls FoodList class
-        val changeListBtn = binding.editListButton
-        changeListBtn.setOnClickListener { launchFoodList() }
+        binding.editListButton.setOnClickListener { launchFoodList() }
+
+        //click listener for food picture
+        binding.foodImage.setOnClickListener { searchFoodLocation() }
     }
 
+    //creates the initial array list of food with the name and image of each food.
     private fun createFoodArray() {
         val foodArrString: Array<String> = resources.getStringArray(R.array.foods)
         val sushi = Food(foodArrString[0], R.drawable.sushi)
@@ -63,26 +63,34 @@ class MainActivity : AppCompatActivity() {
         foodArr.add(pancakes)
     }
 
+    //uses the shuffle method to shuffle the array of food and assigning the food at position 0 to image and text
     private fun setRandomFood() {
-        shuffleFood()
+        foodArr.shuffle()
         binding.foodImage.setImageResource(foodArr[0].foodImage)
         binding.foodText.text = foodArr[0].foodText
     }
 
-    private fun shuffleFood() {
-        foodArr.shuffle()
-    }
-
+    //gets the current food and makes a google search on browser for that food using an intent
     private fun searchFood() {
         val currentFood = binding.foodText.text.toString()
-        val intent =
-            Intent(Intent.ACTION_VIEW, Uri.parse("https://www.google.com/search?q=$currentFood"))
+        val myUri: Uri = Uri.parse("https://www.google.com/search?q=$currentFood")
+        val intent = Intent(Intent.ACTION_VIEW, myUri)
         startActivity(intent)
     }
 
+    //Uses an explicit intent to launch the foodList class and passing the foodArray
     private fun launchFoodList() {
         val intent = Intent(this, FoodList::class.java)
         intent.putExtra("foodArray", foodArr)
         getResult.launch(intent)
+    }
+
+    // Searches for restaurants nearby with associated food that was clicked on
+    private fun searchFoodLocation(){
+        val food = binding.foodText.text
+        val intentUri = Uri.parse("geo:0,0?q=${food}")
+        val intent = Intent(Intent.ACTION_VIEW, intentUri)
+        intent.setPackage("com.google.android.apps.maps")
+        startActivity(intent)
     }
 }
